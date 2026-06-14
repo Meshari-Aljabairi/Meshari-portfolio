@@ -19,7 +19,7 @@ english_stopwords = set(stopwords.words("english"))
 
 # تحميل البيانات
 questions_df = pd.read_excel("Dataset_for_chatbot_mine.xlsx")
-answers_df   = pd.read_excel("Dataset for chatbot (Answers)__mine.xlsx", header=None)
+answers_df   = pd.read_excel("Dataset for chatbot(Answers)__mine.xlsx", header=None)
 answers_df.columns = ['Class', 'Answer']
 
 # تنظيف النص العربي
