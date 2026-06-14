@@ -480,7 +480,7 @@
 
 <!-- NAV -->
 <nav>
-  <a class="nav-logo" href="#">M. Aljabairi</a>
+  <a class="nav-logo" href="#">Meshari Aljabairi</a>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
     <li><a href="#experience">Experience</a></li>
@@ -609,12 +609,12 @@
     <div class="project-card">
       <div class="project-card-top">
         <p class="tag">NLP Project</p>
-        <h3>Arabic Sentiment Analysis</h3>
+        <h3>English Sentiment Analysis</h3>
       </div>
       <div class="project-card-body">
         <ul>
-          <li>Built a sentiment classification model for Arabic text, distinguishing positive and negative sentiment.</li>
-          <li>Preprocessed Arabic tweets and applied text vectorization techniques.</li>
+          <li>Built a sentiment classification model for English text, distinguishing positive and negative sentiment.</li>
+          <li>Preprocessed English tweets and applied text vectorization techniques.</li>
           <li>Trained and evaluated multiple classifiers to identify the most accurate model.</li>
         </ul>
         <p class="project-stack">Python · scikit-learn · NLTK · Pandas · Gradio</p>
@@ -626,7 +626,7 @@
 
 <!-- CHATBOT DEMO -->
 <section id="chatbot">
-  <p class="section-label">Live Demo</p>
+  <p class="section-label">Chatbot Project</p>
   <h2 class="section-title">Academic Chatbot</h2>
   <div class="section-rule"></div>
   <div class="chatbot-wrapper">
@@ -650,17 +650,17 @@
 <!-- SENTIMENT ANALYSIS -->
 <section id="sentiment">
   <p class="section-label">NLP Project</p>
-  <h2 class="section-title">Arabic Sentiment Analysis</h2>
+  <h2 class="section-title">English Sentiment Analysis</h2>
   <div class="section-rule"></div>
   <div class="sentiment-wrapper">
     <div class="sentiment-header">
       <div class="chatbot-dot green"></div>
       <div class="chatbot-dot"></div>
       <div class="chatbot-dot"></div>
-      <span class="sentiment-header-title">Arabic Sentiment Classifier — NLP</span>
+      <span class="sentiment-header-title">English Sentiment Classifier — NLP</span>
     </div>
     <div class="sentiment-body">
-      <textarea id="sentimentInput" placeholder="اكتب جملة عربية هنا..."></textarea>
+      <textarea id="sentimentInput" placeholder="Write an English sentence here..." style="direction: ltr; text-align: left;"></textarea>
       <button class="sentiment-btn" onclick="analyzeSentiment()">Analyze</button>
       <div class="sentiment-result" id="sentimentResult"></div>
     </div>
@@ -729,10 +729,10 @@
       const label = data.result;
       if (label === 'Positive') {
         result.className = 'sentiment-result positive';
-        result.textContent = '✓ Positive — إيجابي';
+        result.textContent = '✓ Positive';
       } else if (label === 'Negative') {
         result.className = 'sentiment-result negative';
-        result.textContent = '✕ Negative — سلبي';
+        result.textContent = '✕ Negative';
       } else {
         result.textContent = label;
       }
