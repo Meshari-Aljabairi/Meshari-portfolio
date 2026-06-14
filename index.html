@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Meshari Aljabairi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:wght@300;400;600&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue-deep:   #1B4B8A;
+      --blue-mid:    #2D6CC0;
+      --blue-light:  #E8F1FB;
+      --blue-pale:   #F4F8FE;
+      --ink:         #1A1F2E;
+      --ink-soft:    #4A5568;
+      --rule:        #C8D9F0;
+      --white:       #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Source Serif 4', serif;
+      background: var(--white);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule);
+      padding: 0 6vw;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--blue-deep);
+      letter-spacing: 0.02em;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--blue-deep); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--blue-pale);
+      display: flex; align-items: center;
+      padding: 100px 6vw 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(45,108,192,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner { max-width: 780px; }
+    .hero-eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--blue-mid);
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--ink);
+      margin-bottom: 1.4rem;
+    }
+    .hero h1 span {
+      color: var(--blue-deep);
+    }
+    .hero-subtitle {
+      font-size: 1.15rem;
+      font-weight: 300;
+      color: var(--ink-soft);
+      max-width: 520px;
+      margin-bottom: 2.4rem;
+      line-height: 1.8;
+    }
+    .hero-cta {
+      display: inline-block;
+      background: var(--blue-deep);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.9rem 2.2rem;
+      border-radius: 2px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .hero-cta:hover { background: var(--blue-mid); transform: translateY(-1px); }
+
+    /* ── SECTION BASE ── */
+    section { padding: 90px 6vw; }
+    .section-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--blue-mid);
+      margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+    .section-rule {
+      width: 48px; height: 3px;
+      background: var(--blue-deep);
+      margin-bottom: 2.8rem;
+    }
+
+    /* ── ABOUT / SUMMARY ── */
+    #about { background: var(--white); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .about-text p {
+      font-size: 1.05rem;
+      color: var(--ink-soft);
+      line-height: 1.9;
+      margin-bottom: 1.2rem;
+    }
+    .about-details { display: flex; flex-direction: column; gap: 1.8rem; }
+    .detail-block h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--blue-mid);
+      margin-bottom: 0.4rem;
+    }
+    .detail-block p {
+      font-size: 1rem;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    /* ── EXPERIENCE ── */
+    #experience { background: var(--blue-pale); }
+    .exp-card {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-left: 4px solid var(--blue-deep);
+      padding: 2rem 2.2rem;
+      border-radius: 0 4px 4px 0;
+      max-width: 780px;
+    }
+    .exp-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.3rem; flex-wrap: wrap; gap: 0.5rem; }
+    .exp-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .exp-date {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    .exp-company {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--blue-mid);
+      margin-bottom: 1.2rem;
+    }
+    .exp-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .exp-list li {
+      font-size: 0.97rem;
+      color: var(--ink-soft);
+      padding-left: 1.2rem;
+      position: relative;
+      line-height: 1.7;
+    }
+    .exp-list li::before {
+      content: '—';
+      position: absolute; left: 0;
+      color: var(--blue-mid);
+    }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--white); }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; }
+    .skill-group h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--blue-deep);
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .skill-group p {
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+      line-height: 1.8;
+    }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--blue-pale); }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
+    .project-card {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: box-shadow 0.25s, transform 0.2s;
+    }
+    .project-card:hover { box-shadow: 0 8px 32px rgba(27,75,138,0.1); transform: translateY(-3px); }
+    .project-card-top {
+      background: var(--blue-deep);
+      padding: 1.6rem 1.8rem;
+    }
+    .project-card-top .tag {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 0.5rem;
+    }
+    .project-card-top h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.3;
+    }
+    .project-card-body { padding: 1.6rem 1.8rem; }
+    .project-card-body ul { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; margin-bottom: 1.4rem; }
+    .project-card-body ul li {
+      font-size: 0.93rem;
+      color: var(--ink-soft);
+      padding-left: 1.1rem;
+      position: relative;
+      line-height: 1.6;
+    }
+    .project-card-body ul li::before { content: '—'; position: absolute; left: 0; color: var(--blue-mid); }
+    .project-stack {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      color: var(--blue-mid);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── CHATBOT SECTION ── */
+    #chatbot { background: var(--white); }
+    .chatbot-wrapper {
+      max-width: 680px;
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(27,75,138,0.07);
+    }
+    .chatbot-header {
+      background: var(--blue-deep);
+      padding: 1.1rem 1.6rem;
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .chatbot-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.35); }
+    .chatbot-dot.green { background: #4ade80; }
+    .chatbot-header-title {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.9);
+      margin-left: 0.4rem;
+    }
+    .chatbot-messages {
+      background: var(--blue-pale);
+      padding: 1.4rem;
+      min-height: 260px;
+      max-height: 320px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .msg {
+      max-width: 80%;
+      padding: 0.75rem 1rem;
+      border-radius: 4px;
+      font-size: 0.93rem;
+      line-height: 1.6;
+    }
+    .msg.bot {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      color: var(--ink);
+      align-self: flex-start;
+    }
+    .msg.user {
+      background: var(--blue-deep);
+      color: var(--white);
+      align-self: flex-end;
+    }
+    .chatbot-input-row {
+      display: flex;
+      border-top: 1px solid var(--rule);
+      background: var(--white);
+    }
+    .chatbot-input-row input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 1rem 1.2rem;
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.95rem;
+      color: var(--ink);
+      background: transparent;
+      direction: rtl;
+    }
+    .chatbot-input-row input::placeholder { color: #aab; }
+    .chatbot-input-row button {
+      background: var(--blue-deep);
+      color: var(--white);
+      border: none;
+      padding: 0 1.6rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .chatbot-input-row button:hover { background: var(--blue-mid); }
+    .chatbot-note {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      margin-top: 1rem;
+      opacity: 0.7;
+    }
+
+    /* ── SENTIMENT ── */
+    #sentiment { background: var(--blue-pale); }
+    .sentiment-wrapper {
+      max-width: 680px;
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(27,75,138,0.07);
+    }
+    .sentiment-header {
+      background: var(--blue-deep);
+      padding: 1.1rem 1.6rem;
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .sentiment-header-title {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.9);
+      margin-left: 0.4rem;
+    }
+    .sentiment-body {
+      background: var(--white);
+      padding: 1.8rem;
+    }
+    .sentiment-body textarea {
+      width: 100%;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 1rem 1.2rem;
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.95rem;
+      color: var(--ink);
+      direction: rtl;
+      resize: none;
+      outline: none;
+      min-height: 100px;
+      margin-bottom: 1rem;
+      transition: border-color 0.2s;
+    }
+    .sentiment-body textarea:focus { border-color: var(--blue-mid); }
+    .sentiment-body textarea::placeholder { color: #aab; }
+    .sentiment-btn {
+      background: var(--blue-deep);
+      color: var(--white);
+      border: none;
+      padding: 0.85rem 2rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background 0.2s;
+    }
+    .sentiment-btn:hover { background: var(--blue-mid); }
+    .sentiment-result {
+      margin-top: 1.4rem;
+      padding: 1rem 1.2rem;
+      border-radius: 4px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      display: none;
+    }
+    .sentiment-result.positive {
+      background: #e8f8f0;
+      border: 1px solid #6fcf97;
+      color: #1a6b3c;
+    }
+    .sentiment-result.negative {
+      background: #fdf0f0;
+      border: 1px solid #eb5757;
+      color: #7b1c1c;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,0.55);
+      text-align: center;
+      padding: 2.4rem 6vw;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+    }
+    footer span { color: var(--blue-light); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 720px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2.4rem; }
+      .nav-links { display: none; }
+      .hero h1 { font-size: 2.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">M. Aljabairi</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#chatbot">Chatbot</a></li>
+    <li><a href="#sentiment">Sentiment</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Data Science · NLP · Business Analysis</p>
+    <h1>Meshari<br/><span>Aljabairi</span></h1>
+    <p class="hero-subtitle">
+      Applied Information Systems graduate with hands-on NLP and data analysis experience,
+      plus a business-analysis background working directly with clients.
+    </p>
+    <a class="hero-cta" href="#projects">View Projects</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">Background</p>
+  <h2 class="section-title">About Me</h2>
+  <div class="section-rule"></div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        Applied Information Systems graduate (Data Science track) from King Saud University,
+        with hands-on NLP and data analysis experience plus a business-analysis background
+        working directly with clients.
+      </p>
+      <p>
+        Seeking opportunities to apply and further develop my skills in data science,
+        natural language processing, and analytical problem solving.
+      </p>
+    </div>
+    <div class="about-details">
+      <div class="detail-block">
+        <h4>Education</h4>
+        <p>B.Sc. Applied Information Systems – Data Science Track<br/>King Saud University · Riyadh</p>
+      </div>
+      <div class="detail-block">
+        <h4>Languages</h4>
+        <p>Arabic — Native<br/>English — Professional Working Proficiency</p>
+      </div>
+      <div class="detail-block">
+        <h4>Location</h4>
+        <p>Riyadh, Saudi Arabia</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label">Work History</p>
+  <h2 class="section-title">Experience</h2>
+  <div class="section-rule"></div>
+  <div class="exp-card">
+    <div class="exp-header">
+      <span class="exp-title">Business Analyst — Sales Dept.</span>
+      <span class="exp-date">07/2023 – 12/2023 · Riyadh</span>
+    </div>
+    <p class="exp-company">Telenoc (IT Services) · Internship</p>
+    <ul class="exp-list">
+      <li>Engaged with prospective clients, presented the company's solutions, and persuaded them to adopt the company's services.</li>
+      <li>Gathered and analyzed client requirements for the Odoo ERP system, identifying the features and customizations each client needed.</li>
+      <li>Authored detailed requirement reports and delivered them to the technical team to implement tailored customizations.</li>
+      <li>Worked directly with clients to understand their needs and gather business requirements.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">Capabilities</p>
+  <h2 class="section-title">Skills</h2>
+  <div class="section-rule"></div>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <h4>Programming</h4>
+      <p>Python, SQL, HTML, CSS, JavaScript</p>
+    </div>
+    <div class="skill-group">
+      <h4>Data &amp; Analytics</h4>
+      <p>Pandas, NumPy, Data Cleaning, Data Visualization</p>
+    </div>
+    <div class="skill-group">
+      <h4>Databases</h4>
+      <p>SQL, MySQL, Database Design, Querying</p>
+    </div>
+    <div class="skill-group">
+      <h4>Soft Skills</h4>
+      <p>Problem Solving, Communication, Teamwork, Self-Learning, Critical Thinking, Adaptability, Negotiation, Client Engagement</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label">Technical Work</p>
+  <h2 class="section-title">Projects</h2>
+  <div class="section-rule"></div>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-card-top">
+        <p class="tag">Graduation Project · King Saud University</p>
+        <h3>Intelligent Academic Chatbot</h3>
+      </div>
+      <div class="project-card-body">
+        <ul>
+          <li>Built an Arabic NLP chatbot answering students' FAQs such as course withdrawal, postponement, transfers, and financial aid.</li>
+          <li>Preprocessed Arabic text and converted it into numerical features using TF-IDF and Bag of Words.</li>
+          <li>Trained and compared multiple classifiers (Naive Bayes, Random Forest, Decision Tree, KNN) evaluated with Accuracy, Precision, Recall, and F1-score.</li>
+          <li>Deployed the best-performing model to classify questions and return the most relevant answer.</li>
+        </ul>
+        <p class="project-stack">Python · scikit-learn · NLTK · Pandas · TF-IDF · Google Colab</p>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-card-top">
+        <p class="tag">NLP Project</p>
+        <h3>Arabic Sentiment Analysis</h3>
+      </div>
+      <div class="project-card-body">
+        <ul>
+          <li>Built a sentiment classification model for Arabic text, distinguishing positive and negative sentiment.</li>
+          <li>Preprocessed Arabic tweets and applied text vectorization techniques.</li>
+          <li>Trained and evaluated multiple classifiers to identify the most accurate model.</li>
+        </ul>
+        <p class="project-stack">Python · scikit-learn · NLTK · Pandas · Gradio</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CHATBOT DEMO -->
+<section id="chatbot">
+  <p class="section-label">Live Demo</p>
+  <h2 class="section-title">Academic Chatbot</h2>
+  <div class="section-rule"></div>
+  <div class="chatbot-wrapper">
+    <div class="chatbot-header">
+      <div class="chatbot-dot green"></div>
+      <div class="chatbot-dot"></div>
+      <div class="chatbot-dot"></div>
+      <span class="chatbot-header-title">Intelligent Academic Chatbot — Arabic NLP</span>
+    </div>
+    <div class="chatbot-messages" id="messages">
+      <div class="msg bot">مرحباً! أنا الدليل الأكاديمي. كيف أقدر أساعدك؟</div>
+    </div>
+    <div class="chatbot-input-row">
+      <input type="text" id="chatInput" placeholder="اكتب سؤالك هنا..." />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+  <p class="chatbot-note">* Ask in Arabic about course withdrawal, postponement, transfers, or financial aid.</p>
+</section>
+
+<!-- SENTIMENT ANALYSIS -->
+<section id="sentiment">
+  <p class="section-label">NLP Project</p>
+  <h2 class="section-title">Arabic Sentiment Analysis</h2>
+  <div class="section-rule"></div>
+  <div class="sentiment-wrapper">
+    <div class="sentiment-header">
+      <div class="chatbot-dot green"></div>
+      <div class="chatbot-dot"></div>
+      <div class="chatbot-dot"></div>
+      <span class="sentiment-header-title">Arabic Sentiment Classifier — NLP</span>
+    </div>
+    <div class="sentiment-body">
+      <textarea id="sentimentInput" placeholder="اكتب جملة عربية هنا..."></textarea>
+      <button class="sentiment-btn" onclick="analyzeSentiment()">Analyze</button>
+      <div class="sentiment-result" id="sentimentResult"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>Meshari Aljabairi</span> · Applied Information Systems · King Saud University</p>
+</footer>
+
+<script>
+  async function sendMessage() {
+    const input = document.getElementById('chatInput');
+    const messages = document.getElementById('messages');
+    const text = input.value.trim();
+    if (!text) return;
+
+    // عرض رسالة المستخدم
+    const userMsg = document.createElement('div');
+    userMsg.className = 'msg user';
+    userMsg.textContent = text;
+    messages.appendChild(userMsg);
+    input.value = '';
+    messages.scrollTop = messages.scrollHeight;
+
+    // عرض "يكتب..." مؤقتاً
+    const botMsg = document.createElement('div');
+    botMsg.className = 'msg bot';
+    botMsg.textContent = '...';
+    messages.appendChild(botMsg);
+    messages.scrollTop = messages.scrollHeight;
+
+    // إرسال السؤال للخادم
+    try {
+      const response = await fetch('/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: text })
+      });
+      const data = await response.json();
+      botMsg.textContent = data.answer;
+    } catch (err) {
+      botMsg.textContent = 'حدث خطأ في الاتصال بالخادم.';
+    }
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  async function analyzeSentiment() {
+    const text = document.getElementById('sentimentInput').value.trim();
+    const result = document.getElementById('sentimentResult');
+    if (!text) return;
+
+    result.style.display = 'block';
+    result.className = 'sentiment-result';
+    result.textContent = '...';
+
+    // إرسال النص للخادم
+    try {
+      const response = await fetch('/sentiment', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: text })
+      });
+      const data = await response.json();
+      const label = data.result;
+      if (label === 'Positive') {
+        result.className = 'sentiment-result positive';
+        result.textContent = '✓ Positive — إيجابي';
+      } else if (label === 'Negative') {
+        result.className = 'sentiment-result negative';
+        result.textContent = '✕ Negative — سلبي';
+      } else {
+        result.textContent = label;
+      }
+    } catch (err) {
+      result.textContent = 'Error connecting to server.';
+    }
+  }
+
+  document.getElementById('sentimentInput').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); analyzeSentiment(); }
+  });
+
+  document.getElementById('chatInput').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') sendMessage();
+  });
+</script>
+
+</body>
+</html>
